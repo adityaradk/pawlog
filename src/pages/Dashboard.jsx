@@ -4,7 +4,7 @@ import { AlertTriangle, CalendarDays, CheckCircle2, Clock, PawPrint, Pill, Plus,
 import * as store from '../data/store'
 import { diffDays, formatDate, todayISO } from '../data/dates'
 import { useApp, useQuery } from '../state/AppContext'
-import { DoseCard, TaskCard, useTaskActions } from '../components/Cards'
+import { DoseCard, GiveLateButton, TaskCard, useTaskActions } from '../components/Cards'
 import { EmptyState, Loading, StatusBadge } from '../components/ui'
 
 function greeting() {
@@ -29,7 +29,8 @@ export default function Dashboard() {
   const tasks = useQuery(() => store.getTasks(petId), [petId])
   const doses = useQuery(() => store.getDosesForDate(petId), [petId])
   const { reopen } = useTaskActions()
-  const [showDone, setShowDone] = useState(false)
+  // Revision (H1): today's logged doses and completed tasks are visible by default
+  const [showDone, setShowDone] = useState(true)
 
   if (pets && pets.length === 0) {
     return (
@@ -74,8 +75,24 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {/* Revision (peer feedback, H1): urgent items get a summary banner at the top */}
+      {overdue.length + todayCount > 0 && (
+        <div className={`attention ${overdue.length ? 'attention-overdue' : 'attention-today'}`} role="status">
+          <AlertTriangle size={22} aria-hidden />
+          <p>
+            {overdue.length > 0 && <strong>{overdue.length} overdue</strong>}
+            {overdue.length > 0 && todayCount > 0 && ' · '}
+            {todayCount > 0 && <span>{todayCount} due today</span>}
+            {overdue.length > 0 && <span className="attention-sub">Overdue care is listed first. Take care of it as soon as you can.</span>}
+          </p>
+          <a className="btn btn-small attention-btn" href="#group-overdue" onClick={(e) => { e.preventDefault(); document.getElementById(overdue.length ? 'group-overdue' : 'group-today')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
+            Review
+          </a>
+        </div>
+      )}
+
       <div className="quick-actions" aria-label="Quick actions">
-        <Link className="btn" to="/records/new"><Plus size={18} aria-hidden /> Add vet visit or vaccine</Link>
+        <Link className="btn" to="/records/new"><Plus size={18} aria-hidden /> Add record</Link>
         <Link className="btn" to="/weight"><Scale size={18} aria-hidden /> Log weight</Link>
         <Link className="btn" to="/medications/new"><Pill size={18} aria-hidden /> Add medication</Link>
       </div>
@@ -95,7 +112,7 @@ export default function Dashboard() {
 
       <section className="done-section" aria-labelledby="done-title">
         <h2 id="done-title" className="group-title">
-          <CheckCircle2 size={20} aria-hidden /> Done recently <span className="count">{doneDoses.length + doneTasks.length}</span>
+          <CheckCircle2 size={20} aria-hidden /> Done today and recently <span className="count">{doneDoses.length + doneTasks.length}</span>
         </h2>
         {doneDoses.length + doneTasks.length === 0 ? (
           <p className="group-empty">Completed tasks and today’s logged doses will show up here.</p>
@@ -111,6 +128,7 @@ export default function Dashboard() {
                     <StatusBadge status={d.status} label={d.status === 'given' ? 'Given' : undefined} />
                     <Link to={`/medications/${d.medicationId}`}>{d.medName} · {d.slotName.toLowerCase()} dose</Link>
                     {showPet && <span className="muted"> · {d.petName}</span>}
+                    {d.status === 'dismissed' && <GiveLateButton dose={d} />}
                   </li>
                 ))}
                 {doneTasks.map((t) => (

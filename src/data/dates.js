@@ -7,6 +7,10 @@ export function toISO(d) {
   return `${y}-${m}-${day}`
 }
 
+export function isValidISO(s) {
+  return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(parseISO(s).getTime())
+}
+
 export function todayISO() {
   return toISO(new Date())
 }

@@ -33,13 +33,16 @@ test('sign in and dashboard shows overdue, today and upcoming', async ({ page },
     await expect(group(page, tone).locator('.item').first()).toBeVisible()
   }
   await expect(group(page, 'overdue')).toContainText('FVRCP booster')
+  // Revision: urgent items are summarized at the top
+  await expect(page.locator('.attention')).toContainText('1 overdue')
+  await expect(page.locator('.attention')).toContainText('2 due today')
   await expect(group(page, 'today')).toContainText('Ear drops')
   await shot(page, info, '02-dashboard')
 })
 
 test('flow 1: vet visit with follow-up reminder', async ({ page }, info) => {
   await signInDemo(page)
-  await page.getByRole('link', { name: 'Add vet visit or vaccine' }).click()
+  await page.getByRole('main').getByRole('link', { name: 'Add record' }).click()
   await page.getByRole('button', { name: 'Save vet visit' }).click()
   await expect(page.getByText('Enter the reason for the visit')).toBeVisible()
   await page.getByLabel('Reason for visit').fill('Ear check')
@@ -48,10 +51,13 @@ test('flow 1: vet visit with follow-up reminder', async ({ page }, info) => {
   await page.getByLabel(/^Weight at this visit/).fill('4.7')
   await page.getByText('Create a follow-up reminder').click()
   await page.getByLabel('What needs to happen?').fill('Recheck ears')
-  await page.getByLabel('Due date').fill(iso(-1))
+  await page.getByLabel('Due date', { exact: true }).fill(iso(-1))
   await page.getByRole('button', { name: 'Save vet visit' }).click()
   await expect(page.getByText('This date has already passed')).toBeVisible()
-  await page.getByLabel('Due date').fill(iso(21))
+  // Revision: interval buttons fill the date from the visit date
+  await page.getByRole('button', { name: '+3 weeks' }).click()
+  await expect(page.getByLabel('Due date', { exact: true })).toHaveValue(iso(21))
+  await expect(page.locator('.date-preview')).toContainText('in 21 days')
   await shot(page, info, '03-record-form')
   await page.getByRole('button', { name: 'Save vet visit' }).click()
   const toast = page.locator('.toast').first()
@@ -95,6 +101,9 @@ test('flow 2: give and dismiss medication doses', async ({ page }, info) => {
   await doses.first().getByRole('button', { name: 'Dismiss' }).click()
   await expect(page.locator('.toast').last()).toContainText('NOT recorded as given')
   await expect(doses).toHaveCount(0)
+  // Revision: what was logged today stays visible, and a dismissed dose can still be given
+  await expect(page.locator('.done-list')).toContainText('Dismissed – not recorded as given')
+  await expect(page.locator('.done-list').getByRole('button', { name: 'Record as given' })).toBeVisible()
   await shot(page, info, '08-dashboard-after-doses')
   await page.goto('./#/medications')
   await page.getByRole('link', { name: 'Dose history' }).click()

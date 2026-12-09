@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react'
 
 const ToastContext = createContext(null)
@@ -16,9 +16,16 @@ export function ToastProvider({ children }) {
   // toast({ message, tone: 'success' | 'info', action: { label, onClick }, link: { label, to } })
   const show = useCallback((toast) => {
     const id = Math.random().toString(36).slice(2)
-    setToasts((list) => [...list.slice(-2), { ...toast, id }])
+    // Revision (H1/H3): one toast at a time, so they never stack over the page
+    setToasts([{ ...toast, id, created: Date.now() }])
     timers.current[id] = setTimeout(() => dismiss(id), toast.action || toast.link ? 9000 : 5000)
   }, [dismiss])
+
+  // Leaving a page closes its toasts (a toast shown right before navigating stays)
+  const { pathname } = useLocation()
+  useEffect(() => {
+    setToasts((list) => list.filter((t) => Date.now() - t.created < 1500))
+  }, [pathname])
 
   // A save that fails on the server (validation, lost connection) still tells the user what happened
   useEffect(() => {

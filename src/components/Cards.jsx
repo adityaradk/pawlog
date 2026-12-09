@@ -51,7 +51,7 @@ export function TaskCard({ task, showPet }) {
       <div className="item-body">
         <div className="item-top">
           <span className="item-kind">{kind.label}{showPet && ` · ${task.petName}`}</span>
-          <StatusBadge status={status} />
+          <StatusBadge status={status} label={status === 'overdue' ? `Overdue · ${dueLabel(task.dueDate).replace(' overdue', '')}` : undefined} />
         </div>
         <h3 className="item-title">
           <Link to={`/tasks/${task.id}`}>{task.title}</Link>
@@ -99,6 +99,17 @@ export function useDoseActions() {
   }
 }
 
+// Revision (H3): a dismissed dose can still be recorded as given later
+export function GiveLateButton({ dose }) {
+  const { give } = useDoseActions()
+  const [busy, setBusy] = useState(false)
+  return (
+    <button type="button" className="link-btn" disabled={busy} onClick={async () => { setBusy(true); await give(dose); setBusy(false) }}>
+      <Check size={14} aria-hidden /> Record as given
+    </button>
+  )
+}
+
 export function DoseCard({ dose, showPet, compact }) {
   const { give, dismiss } = useDoseActions()
   const [busy, setBusy] = useState(false)
@@ -124,6 +135,7 @@ export function DoseCard({ dose, showPet, compact }) {
           {done ? <>Scheduled for {hourLabel(dose.hour)}</> : <><strong>Due today</strong> · {hourLabel(dose.hour)}</>}
           {!compact && <><br /><span className="instructions">{dose.instructions}</span></>}
         </p>
+        {dose.status === 'dismissed' && <GiveLateButton dose={dose} />}
         {!done && (
           <>
             <div className="item-actions">

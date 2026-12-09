@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import * as store from '../data/store'
-import { formatDate, todayISO } from '../data/dates'
+import { addDays, diffDays, formatDate, isValidISO, todayISO } from '../data/dates'
 import { maxWeight } from '../data/units'
 import { useApp, useQuery } from '../state/AppContext'
 import { useToast } from '../state/Toasts'
@@ -138,9 +138,25 @@ function RecordFormInner({ pet, initial, existing }) {
               <Field label="What needs to happen?" error={errors.fuTitle}>
                 {(p) => <input {...p} placeholder="e.g. Recheck ears" value={f.fuTitle} onChange={set('fuTitle')} />}
               </Field>
-              <Field label="Due date" error={errors.fuDate} hint="Use the date from your vet. PawLog never suggests medical dates.">
-                {(p) => <input {...p} type="date" min={todayISO()} value={f.fuDate} onChange={set('fuDate')} />}
-              </Field>
+              <div>
+                <Field label="Due date" error={errors.fuDate} hint="Use the date or interval from your vet. PawLog never suggests medical dates.">
+                  {(p) => <input {...p} type="date" min={todayISO()} value={f.fuDate} onChange={set('fuDate')} />}
+                </Field>
+                {/* Revision (H6/H5): turn the vet's interval into a date without counting on a calendar */}
+                <div className="date-chips" role="group" aria-label="Set due date from the visit date">
+                  {[['+1 week', 7], ['+2 weeks', 14], ['+3 weeks', 21], ['+1 month', 30]].map(([label, n]) => (
+                    <button key={label} type="button" className="chip chip-small" onClick={() => { setF((prev) => ({ ...prev, fuDate: addDays(prev.date && isValidISO(prev.date) ? prev.date : todayISO(), n) })); setErrors((prev) => ({ ...prev, fuDate: undefined })) }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {isValidISO(f.fuDate) && (
+                  <p className="date-preview" aria-live="polite">
+                    {formatDate(f.fuDate, { weekday: true })} · {diffDays(f.fuDate, todayISO()) === 0 ? 'today' : `in ${diffDays(f.fuDate, todayISO())} days`}
+                    {isValidISO(f.date) && diffDays(f.fuDate, f.date) > 0 && ` (${diffDays(f.fuDate, f.date)} days after the ${f.type === 'vaccination' ? 'vaccination' : 'visit'})`}
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </div>
