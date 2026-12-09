@@ -4,7 +4,7 @@
 
 CS409 (Fall 2026, UIUC) final project · Team PawLog: Nan Huang (nanh3), Xuejun Zhang (xuejunz2), Aditya Radhakrishnan (aditya63)
 
-**Live app:** see the submission form for the Render link (sign in, sign up, or click **Continue with demo account** for a private copy of two sample pets).
+**Live app:** https://pawlog-8cze.onrender.com (free hosting: the first load after a quiet period can take up to a minute) (sign in, sign up, or click **Continue with demo account** for a private copy of two sample pets).
 
 ## Stack
 
