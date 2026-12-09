@@ -34,7 +34,7 @@ The frontend talks to an Express REST API backed by MongoDB Atlas. Passwords are
 
 On Nov 17, other teams used our clickable prototype over Zoom and evaluated it against Nielsen's heuristics while we watched.
 
-The main issue they raised was that urgent things didn't stand out. An overdue vaccine looked about the same as something due next week, so nothing on the screen told you "deal with this first." That's a **visibility of system status (H1)** problem, and we'd rate it a 3 (major) on Nielsen's 0–4 scale. It hits the core promise of the app: if the dashboard can't tell you what needs attention, it isn't answering "what do I need to do next?"
+The feedback that stuck with us was that urgent things didn't stand out. An overdue vaccine looked about the same as something due next week, so nothing on the screen told you "deal with this first." That's a **visibility of system status (H1)** problem, and we'd rate it a 3 (major) on Nielsen's 0–4 scale. It hits the core promise of the app: if the dashboard can't tell you what needs attention, it isn't answering "what do I need to do next?"
 
 ## Revision
 
