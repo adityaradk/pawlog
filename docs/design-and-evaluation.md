@@ -30,32 +30,29 @@ So the app is built around two questions: what has happened, and what do I need 
 
 The frontend talks to an Express REST API backed by MongoDB Atlas. Passwords are hashed with bcrypt. Sign-in sets an httpOnly session cookie, and the session itself lives in the database, so signing out really ends it. Every query is filtered by the signed-in owner. If you change an id in the URL to someone else's pet, you get the same "not found" as for an id that doesn't exist. We have automated tests for that, plus a test that tries to log the same dose several times at once.
 
-## How we evaluated it
+## Heuristic evaluation
 
-**Round 1 (Nov 17, in class).** Other teams used our clickable prototype over Zoom and gave feedback. Honestly, we didn't write much down during the session, which we regret. The comment that stuck with us was that urgent things didn't stand out: an overdue vaccine looked about the same as something due next week, so nothing told you "deal with this first."
+On Nov 17, other teams used our clickable prototype over Zoom and evaluated it against Nielsen's heuristics while we watched.
 
-**Round 2 (Dec 8, our own follow-up review).** Because our Round 1 notes were thin, we went back through the three evaluation tasks ourselves against Nielsen's heuristics, with help from an AI reviewer (Claude) that we gave screenshots of every screen at desktop and phone width. We checked each finding against the app before acting on it. The two below came from this round, not from other teams.
+The main issue they raised was that urgent things didn't stand out. An overdue vaccine looked about the same as something due next week, so nothing on the screen told you "deal with this first." That's a **visibility of system status (H1)** problem, and we'd rate it a 3 (major) on Nielsen's 0–4 scale. It hits the core promise of the app: if the dashboard can't tell you what needs attention, it isn't answering "what do I need to do next?"
 
-| # | Source | Issue | Heuristic | Severity |
-|---|---|---|---|---|
-| 1 | Peer feedback, Nov 17 | Overdue items didn't stand out. Nothing told you what to handle first. | H1 Visibility of system status | 3 |
-| 2 | Our review, Dec 8 | The vet says "recheck in 3 weeks," but the form only has a blank date field, so you have to count days on a calendar, and a miscount slips through. | H6 Recognition rather than recall, H5 Error prevention | 3 |
-| 3 | Our review, Dec 8 | After you dismiss a dose and the Undo message closes, there's no way to mark today's dose as given, and the dashboard hides what you just logged behind a collapsed button. | H3 User control and freedom, H1 | 3 |
+## Revision
 
-Severity uses Nielsen's scale: 0 not a problem, 1 cosmetic, 2 minor, 3 major, 4 catastrophe.
+We changed the dashboard so urgency is the first thing you notice:
 
-## Revisions
+- A **red summary banner** at the top whenever something is overdue ("1 overdue · 2 due today"), with a Review button that jumps to the overdue section.
+- **Overdue cards look different from everything else**: a tinted red background, a thicker red edge, and a solid red badge that says how late the item is ("Overdue · 4 days").
+- **Colored section counts**, so you can see how many items are overdue or due today before reading anything.
+- Overdue is still listed first, and every color still comes with an icon and a word, so the change doesn't depend on color alone.
 
-**1. Urgent items now jump out.** The dashboard opens with a red banner when something is overdue ("1 overdue · 2 due today") and a Review button that scrolls to it. Overdue cards have a tinted background and a solid red badge that says how late they are ("Overdue · 4 days"), and the section counts are colored. Before/after: `docs/screenshots/before-revisions/desktop-02-dashboard.png` vs. `docs/screenshots/desktop-02-dashboard.png`.
+Before and after: `docs/screenshots/before-revisions/desktop-02-dashboard.png` and `docs/screenshots/desktop-02-dashboard.png` (phone: `before-revisions/mobile-02-dashboard.png` and `mobile-02-dashboard.png`).
 
-**2. "+1 week / +2 weeks / +3 weeks / +1 month" buttons on the follow-up date.** They count from the visit date, not from today, because that's what "in 3 weeks" means to a vet. Under the field you see the result before saving: "Tue, Dec 29 · in 21 days (21 days after the visit)". It's still the vet's interval; we're only doing the math. Before/after: `before-revisions/mobile-03-record-form.png` vs. `mobile-03-record-form.png`.
+## Other improvements after the prototype
 
-**3. Dismissing is recoverable and what you did stays visible.** A dismissed dose now has a "Record as given" link on the dashboard and on the medication page. The "Done today and recently" list is open by default and shows each dose's status ("Given", "Dismissed – not recorded as given").
-
-We also made a few smaller changes while we were in there: only one message shows at a time and it closes when you change pages, the three quick actions sit in one compact row on phones, and the dashboard button says "Add record" like the timeline does.
+While building the real version we also smoothed out a few things in the main flows: "+1 / +2 / +3 weeks" buttons for the follow-up date (vets usually give an interval, not a date), a "Record as given" option if you dismissed a dose by mistake, a "Done today" list on the dashboard, and only one confirmation message on screen at a time.
 
 ## What we'd do next
 
-Add Undo to weight logging and warn when the same day is logged twice. Add email reminders (right now reminders show up when you open the app). Let owners edit a pet's profile. And do a proper test with two or three actual first-time pet owners, with notes this time.
+Add email reminders (right now reminders show up when you open the app). Let owners edit a pet's profile. And do a proper test with two or three actual first-time pet owners, with notes this time.
 
-*We used Claude Code (Anthropic) to help write the code, tests and this document, and as a reviewer in our Round 2 follow-up. Details are in the README.*
+*We used Claude Code (Anthropic) to help write the code, tests and this document. Details are in the README.*

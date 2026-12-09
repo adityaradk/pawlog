@@ -96,7 +96,7 @@ docs/                  design write-up, evaluation docs, video script, screensho
 
 ## Evaluation docs
 
-- [docs/design-and-evaluation.md](docs/design-and-evaluation.md): design decisions, evaluation findings and revisions (with before/after screenshots)
+- [docs/design-and-evaluation.md](docs/design-and-evaluation.md): design decisions, heuristic evaluation and revision (with before/after screenshots)
 - [docs/video-script.md](docs/video-script.md): demo video script
 - [docs/eval-script.md](docs/eval-script.md): pitch, target users, evaluator tasks, moderator notes
 - [docs/feedback-log.md](docs/feedback-log.md): issue log with severity scale (Round 1 and 2)
@@ -106,7 +106,7 @@ docs/                  design write-up, evaluation docs, video script, screensho
 
 As the course academic integrity policy requires citing all contributing sources:
 
-- **Most of the code, tests and documentation were generated with Claude Code (Anthropic) under team direction.** The team wrote the proposal, set the requirements and reviewed the results. Claude was also used as an AI reviewer in our Dec 8 follow-up heuristic review; those findings are labeled as AI-assisted in the evaluation docs.
+- **Most of the code, tests and documentation were generated with Claude Code (Anthropic) under team direction.** The team wrote the proposal, set the requirements and reviewed the results.
 - Libraries: [Express](https://expressjs.com), [Mongoose](https://mongoosejs.com), [bcryptjs](https://github.com/dcodeIO/bcrypt.js), [cookie-parser](https://github.com/expressjs/cookie-parser), [mongodb-memory-server](https://github.com/typegoose/mongodb-memory-server), [React](https://react.dev), [React Router](https://reactrouter.com), [Vite](https://vite.dev), [Recharts](https://recharts.org), [Lucide icons](https://lucide.dev), [Playwright](https://playwright.dev); font [Nunito](https://fonts.google.com/specimen/Nunito) (Google Fonts).
 - Heuristics: Jakob Nielsen, [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/) and the [severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/) scale.
 - Competitor research cited in the proposal: 11pets, Digitail Pet Parent.

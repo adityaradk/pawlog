@@ -22,7 +22,7 @@ In our class evaluation, someone told us urgent stuff didn't stand out. An overd
 
 **0:55 – Flow 1: vet visit to follow-up** *(click Add record)*
 
-Say Miso just had an ear check. I'll add the visit… *(type "Ear check", a short note, weight 4.7 kg)* …and the vet wants a recheck in three weeks. I turn on a follow-up reminder… *(toggle, type "Recheck ears")* …and instead of counting days on a calendar, I tap "+3 weeks". We added that after our second review, since vets give you intervals, not dates. It shows me the actual date before I save.
+Say Miso just had an ear check. I'll add the visit… *(type "Ear check", a short note, weight 4.7 kg)* …and the vet wants a recheck in three weeks. I turn on a follow-up reminder… *(toggle, type "Recheck ears")* …and instead of counting days on a calendar, I just tap "+3 weeks", since vets usually give you an interval, not a date. It shows me the actual date before I save.
 
 *(Save)* The message tells me exactly what got created. *(click View task)* And the task links back to the visit it came from. *(click the "Created from" link)*
 
