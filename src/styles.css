@@ -292,6 +292,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .empty { text-align: center; padding: 36px 20px; border: 1.5px dashed var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .empty p { color: var(--muted); max-width: 46ch; }
 .empty-icon { color: var(--primary); margin-bottom: 6px; }
+.boot { min-height: 100vh; display: grid; place-items: center; }
 .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 24px 0; }
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -307,6 +308,8 @@ legend { margin-bottom: 6px; padding: 0; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 16px; border-radius: 14px; background: #2b2420; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); animation: toast-in 0.2s ease-out; }
 .toast-success svg:first-child { color: #7ee2a0; flex: none; }
 .toast-info svg:first-child { color: #9cc4ff; flex: none; }
+.toast-error svg:first-child { color: #ff9b8f; flex: none; }
+.form-error { padding: 10px 12px; border-radius: 10px; background: var(--overdue-bg); color: var(--overdue); font-weight: 700; margin: 0; }
 .toast-msg { flex: 1; font-weight: 600; }
 .toast-btn { background: rgba(255, 255, 255, 0.12); color: #fff; border: 0; border-radius: 999px; padding: 6px 12px; font-weight: 800; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .toast-btn:hover { background: rgba(255, 255, 255, 0.22); }

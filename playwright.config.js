@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 // Run with: npm run build && npm run test:e2e
+// Starts the real Express API + an in-memory MongoDB, serving the built app
 export default defineConfig({
   testDir: './e2e',
   timeout: 60000,
@@ -9,9 +10,10 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: 'http://localhost:4321/pawlog/' },
   webServer: {
-    command: 'npm run preview -- --port 4321 --strictPort',
+    command: 'node server/test-server.js',
     url: 'http://localhost:4321/pawlog/',
     reuseExistingServer: true,
+    timeout: 180000,
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 900 } } },

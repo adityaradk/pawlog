@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, Info, X } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react'
 
 const ToastContext = createContext(null)
 
@@ -20,13 +20,25 @@ export function ToastProvider({ children }) {
     timers.current[id] = setTimeout(() => dismiss(id), toast.action || toast.link ? 9000 : 5000)
   }, [dismiss])
 
+  // A save that fails on the server (validation, lost connection) still tells the user what happened
+  useEffect(() => {
+    const onError = (e) => {
+      const message = e.reason?.message
+      if (!message || e.reason?.status === 401) return
+      e.preventDefault()
+      show({ tone: 'error', message: `Couldn’t save: ${message}` })
+    }
+    window.addEventListener('unhandledrejection', onError)
+    return () => window.removeEventListener('unhandledrejection', onError)
+  }, [show])
+
   return (
     <ToastContext.Provider value={show}>
       {children}
       <div className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast toast-${t.tone || 'success'}`}>
-            {t.tone === 'info' ? <Info size={18} aria-hidden /> : <CheckCircle2 size={18} aria-hidden />}
+            {t.tone === 'error' ? <AlertTriangle size={18} aria-hidden /> : t.tone === 'info' ? <Info size={18} aria-hidden /> : <CheckCircle2 size={18} aria-hidden />}
             <span className="toast-msg">{t.message}</span>
             {t.link && (
               <Link className="toast-btn" to={t.link.to} onClick={() => dismiss(t.id)}>

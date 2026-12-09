@@ -5,4 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   base: '/pawlog/',
+  // In development, API calls go to the Express server (npm run server)
+  server: { proxy: { '/api': 'http://localhost:3001' } },
 })

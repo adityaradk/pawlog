@@ -17,7 +17,7 @@ function AuthShell({ title, subtitle, children }) {
         <h1>{title}</h1>
         <p className="muted">{subtitle}</p>
         {children}
-        <p className="prototype-note">Prototype: any email and password work. No real account is created.</p>
+        <p className="prototype-note">Just looking around? The demo account gives you your own copy of two sample pets.</p>
       </div>
     </div>
   )
@@ -47,12 +47,22 @@ export function SignIn() {
     setErrors(errs)
     if (Object.keys(errs).length) return
     setBusy(true)
-    finish(await store.signIn(form))
+    try {
+      finish(await store.signIn(form))
+    } catch (err) {
+      setErrors({ form: err.message })
+      setBusy(false)
+    }
   }
 
   async function demo() {
     setBusy(true)
-    finish(await store.signInDemo())
+    try {
+      finish(await store.signInDemo())
+    } catch (err) {
+      setErrors({ form: err.message })
+      setBusy(false)
+    }
   }
 
   return (
@@ -62,6 +72,7 @@ export function SignIn() {
       </button>
       <div className="divider"><span>or sign in with email</span></div>
       <form onSubmit={submit} noValidate>
+        {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
         <Field label="Email" error={errors.email}>
           {(p) => <input {...p} type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />}
         </Field>
@@ -97,7 +108,7 @@ export function SignUp() {
     try {
       finish(await store.signUp(form))
     } catch (err) {
-      setErrors({ email: err.message })
+      setErrors(err.status === 409 ? { email: err.message } : { form: err.message })
       setBusy(false)
     }
   }
@@ -105,6 +116,7 @@ export function SignUp() {
   return (
     <AuthShell title="Create your account" subtitle="Start a care log for your cat or dog. It takes a minute.">
       <form onSubmit={submit} noValidate>
+        {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
         <Field label="Your name" error={errors.name}>
           {(p) => <input {...p} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
         </Field>

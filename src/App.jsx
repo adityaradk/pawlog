@@ -20,12 +20,14 @@ const Weight = lazy(() => import('./pages/Weight'))
 function RequireAuth({ children }) {
   const { user } = useApp()
   const location = useLocation()
+  if (user === undefined) return <div className="boot"><Loading label="Loading PawLog…" /></div>
   if (!user) return <Navigate to="/signin" replace state={{ from: location.pathname + location.search }} />
   return children
 }
 
 function GuestOnly({ children }) {
   const { user } = useApp()
+  if (user === undefined) return <div className="boot"><Loading label="Loading PawLog…" /></div>
   return user ? <Navigate to="/" replace /> : children
 }
 

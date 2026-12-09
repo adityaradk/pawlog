@@ -13,13 +13,21 @@ function readPetPref() {
 }
 
 export function AppProvider({ children }) {
-  const [user, setUser] = useState(() => store.currentUser())
+  // undefined = still asking the server who is signed in; null = signed out
+  const [user, setUser] = useState(undefined)
   const [version, setVersion] = useState(0)
   const [pets, setPets] = useState(null)
   const [petPref, setPetPref] = useState(readPetPref)
 
   // Bump the version after any change so every screen re-reads its data
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
+
+  useEffect(() => {
+    store.getMe().then(setUser).catch(() => setUser(null))
+    const onSignedOut = () => setUser(null)
+    window.addEventListener('pawlog:signedout', onSignedOut)
+    return () => window.removeEventListener('pawlog:signedout', onSignedOut)
+  }, [])
 
   useEffect(() => {
     if (!user) {

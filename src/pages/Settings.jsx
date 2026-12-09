@@ -41,13 +41,13 @@ export default function Settings() {
         <p className="muted">Reminders appear on your dashboard whenever you open PawLog.</p>
         <ComingSoonButton feature="Email reminders"><Mail size={16} aria-hidden /> Turn on email reminders</ComingSoonButton>
       </section>
-      <section className="card">
+      {user.isDemo && <section className="card">
         <h2 className="h3">Demo data</h2>
         <p className="muted">Restore the original demo pets (Miso and Biscuit) and their records. Useful between test sessions.</p>
         <button type="button" className="btn btn-danger-outline" onClick={() => setConfirming(true)}>
           <RotateCcw size={16} aria-hidden /> Reset demo data
         </button>
-      </section>
+      </section>}
       <p className="muted small">PawLog prototype for CS409. <Link to="/">Back to dashboard</Link></p>
       <ConfirmDialog open={confirming} title="Reset demo data?" confirmLabel="Reset demo data" busy={busy} onCancel={() => setConfirming(false)} onConfirm={reset}>
         <p>All changes in this account will be replaced with the original demo pets, records, medications and weights. This can’t be undone.</p>

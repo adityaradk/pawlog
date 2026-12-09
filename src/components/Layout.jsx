@@ -92,9 +92,11 @@ function AccountMenu() {
           <Link to="/settings" onClick={() => setOpen(false)}>
             <Settings size={16} aria-hidden /> Settings
           </Link>
-          <button type="button" onClick={() => { setOpen(false); setConfirmReset(true) }}>
-            <RotateCcw size={16} aria-hidden /> Reset demo data
-          </button>
+          {user.isDemo && (
+            <button type="button" onClick={() => { setOpen(false); setConfirmReset(true) }}>
+              <RotateCcw size={16} aria-hidden /> Reset demo data
+            </button>
+          )}
           <button type="button" onClick={signOut}>
             <LogOut size={16} aria-hidden /> Sign out
           </button>

@@ -1,5 +1,5 @@
 // Demo data, built relative to today so Overdue / Today / Upcoming are always correct.
-import { addDays } from './dates'
+import { addDays } from './dates.js'
 
 export const DEMO_EMAIL = 'demo@pawlog.app'
 

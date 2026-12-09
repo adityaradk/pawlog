@@ -161,7 +161,7 @@ test('new account shows empty states and add-pet validation', async ({ page }, i
   await page.goto('./#/signup')
   await page.evaluate(() => localStorage.clear())
   await page.getByLabel('Your name').fill('Sam')
-  await page.getByLabel('Email').fill('sam@example.com')
+  await page.getByLabel('Email').fill(`sam-${Date.now()}@example.com`)
   await page.getByLabel('Password').fill('password123')
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByText('Welcome to PawLog!')).toBeVisible()
